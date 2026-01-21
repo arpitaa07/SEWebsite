@@ -1,0 +1,586 @@
+        function openAdminPanel() {
+            if (isAuthenticated) {
+                document.getElementById('admin-panel').classList.add('active');
+                populateFields();
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.getElementById('admin-auth-overlay').style.display = 'flex';
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            isAuthenticated = false;
+            sessionStorage.removeItem('admin_auth');
+            document.getElementById('admin-pass').value = '';
+        }
+
+        function switchSection(sectionId, btn) {
+            document.querySelectorAll('.menu-item-dash').forEach(el => el.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.admin-domain-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('section-' + sectionId).classList.add('active');
+        }
+
+        async function verifyAdmin() {
+            const pass = document.getElementById('admin-pass').value;
+            try {
+                const res = await fetch('/api/admin/session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+
+                const data = await res.json();
+                if (data.ok) {
+                    isAuthenticated = true;
+                    sessionStorage.setItem('admin_auth', 'true');
+                    document.getElementById('admin-auth-overlay').style.display = 'none';
+                    openAdminPanel();
+                } else {
+                    throw new Error('Invalid');
+                }
+            } catch (err) {
+                const error = document.getElementById('admin-error');
+                if (error) {
+                    error.style.display = 'block';
+                    setTimeout(() => { error.style.display = 'none'; }, 2000);
+                }
+            }
+        }
+
+        function applyTypeset(card, config) {
+            document.querySelectorAll('.typeset-card').forEach(el => el.classList.remove('active'));
+            card.classList.add('active');
+
+            const familySelect = document.querySelector('[data-type="font-family"]');
+            if (familySelect) {
+                for (let opt of familySelect.options) {
+                    if (opt.value.includes(config.family)) {
+                        familySelect.value = opt.value;
+                        break;
+                    }
+                }
+                liveUpdate(familySelect);
+            }
+
+            const weightSelect = document.querySelector('[data-type="font-weight"]');
+            if (weightSelect) {
+                weightSelect.value = config.weight;
+                liveUpdate(weightSelect);
+            }
+
+            const styleSelect = document.querySelector('[data-type="font-style"]');
+            if (styleSelect) {
+                styleSelect.value = config.style;
+                liveUpdate(styleSelect);
+            }
+        }
+
+        function liveUpdate(input) {
+            const selector = input.getAttribute('data-selector');
+            const type = input.getAttribute('data-type');
+            const attr = input.getAttribute('data-attr');
+            const elements = document.querySelectorAll(selector);
+
+            elements.forEach(element => {
+                if (type === 'image') {
+                    element.src = input.value;
+                    if (element.srcset) element.srcset = '';
+                } else if (type === 'href') {
+                    element.href = input.value;
+                } else if (type === 'placeholder') {
+                    element.placeholder = input.value;
+                } else if (type === 'font-family') {
+                    element.style.fontFamily = input.value;
+                } else if (type === 'font-size') {
+                    element.style.fontSize = input.value;
+                } else if (type === 'font-weight') {
+                    element.style.fontWeight = input.value;
+                } else if (type === 'font-style') {
+                    element.style.fontStyle = input.value;
+                } else if (type === 'text-transform') {
+                    element.style.textTransform = input.value;
+                } else if (type === 'text-decoration') {
+                    element.style.textDecoration = input.value;
+                } else if (type === 'letter-spacing') {
+                    element.style.letterSpacing = input.value;
+                } else if (type === 'line-height') {
+                    element.style.lineHeight = input.value;
+                } else if (type === 'color') {
+                    element.style.color = input.value;
+                } else if (type === 'class') {
+                    // Handle theme classes specifically for events
+                    if (selector.includes('se-event-card') || selector.includes('se-card-bg')) {
+                        element.className = element.className.replace(/\b(yellow|green|blue)\b/g, '').trim() + ' ' + input.value;
+                    }
+                } else if (type === 'popup') {
+                    element.setAttribute('data-detail', input.value);
+                    if (input.value.trim()) {
+                        element.setAttribute('onclick', `openDetailPopup(this.getAttribute('data-detail'))`);
+                        element.style.cursor = 'pointer';
+                        // Prevent default if it's a link
+                        if (element.tagName === 'A') {
+                            element.addEventListener('click', (e) => {
+                                if (element.hasAttribute('onclick')) e.preventDefault();
+                            }, { once: false });
+                        }
+                    } else {
+                        element.removeAttribute('onclick');
+                    }
+                } else {
+                    element.innerHTML = input.value;
+                }
+            });
+        }
+
+        function saveChanges() {
+            // Persistence is handled by keeping the DOM updated. 
+            // We save the entire dynamic grids to localStorage to ensure order/count persists.
+            const config = {};
+
+            // Save Static Fields
+            document.querySelectorAll('#admin-panel [data-selector]:not([data-dynamic])').forEach(input => {
+                config[input.getAttribute('data-selector')] = {
+                    value: input.value,
+                    type: input.getAttribute('data-type') || 'text'
+                };
+            });
+
+            // Save Dynamic Grids
+            Object.keys(DYNAMIC_CONFIG).forEach(key => {
+                const container = document.querySelector(DYNAMIC_CONFIG[key].container);
+                if (container) {
+                    config['dynamic_' + key] = container.innerHTML;
+                }
+            });
+
+            localStorage.setItem('admin_website_config_v3', JSON.stringify(config));
+            alert('Website updated successfully! Your changes are now live.');
+            closeAdminPanel();
+        }
+
+        function deleteCurrentSection() {
+            const activeSection = document.querySelector('.admin-domain-section.active');
+            if (!activeSection) return;
+
+            const sectionId = activeSection.id.replace('section-', '');
+            const readableName = sectionId.replace('_', ' ').toUpperCase();
+
+            if (confirm(`Are you sure you want to delete the "${readableName}" section from the website? This will remove it from the page layout.`)) {
+                // Find all selectors in this section to identify website elements
+                const selectors = Array.from(activeSection.querySelectorAll('[data-selector]'))
+                    .map(el => el.getAttribute('data-selector'));
+
+                if (selectors.length > 0) {
+                    // Find the main website section containing these elements
+                    const targetEl = document.querySelector(selectors[0]);
+                    if (targetEl) {
+                        const websiteSection = targetEl.closest('.elementor-section');
+                        if (websiteSection) {
+                            websiteSection.style.display = 'none';
+                            websiteSection.setAttribute('data-deleted-section', sectionId);
+                        }
+                    }
+                }
+
+                // Hide sidebar item
+                const sidebarItem = document.querySelector(`.menu-item-dash[onclick*="switchSection('${sectionId}'"]`);
+                if (sidebarItem) {
+                    sidebarItem.style.display = 'none';
+                }
+
+                // Hide admin area
+                activeSection.style.display = 'none';
+                activeSection.classList.remove('active');
+
+                // Persistence
+                const savedConfig = JSON.parse(localStorage.getItem('admin_website_config_v3') || '{}');
+                if (!savedConfig.deleted_sections) savedConfig.deleted_sections = [];
+                if (!savedConfig.deleted_sections.includes(sectionId)) {
+                    savedConfig.deleted_sections.push(sectionId);
+                }
+                localStorage.setItem('admin_website_config_v3', JSON.stringify(savedConfig));
+
+                // Switch to next tab
+                const remainingTabs = Array.from(document.querySelectorAll('.menu-item-dash'))
+                    .filter(t => t.style.display !== 'none');
+
+                if (remainingTabs.length > 0) {
+                    const nextId = remainingTabs[0].getAttribute('onclick').match(/'([^']+)'/)[1];
+                    switchSection(nextId, remainingTabs[0]);
+                } else {
+                    closeAdminPanel();
+                }
+
+                alert(`Section "${readableName}" has been removed from the website.`);
+            }
+        }
+
+        function resetToDefault() {
+            if (confirm('Revert all changes to defaults? This cannot be undone.')) {
+                localStorage.removeItem('admin_website_config_v3');
+                location.reload();
+            }
+        }
+
+        function populateFields() {
+            const savedConfig = JSON.parse(localStorage.getItem('admin_website_config_v3') || '{}');
+
+            // Populate Static
+            document.querySelectorAll('#admin-panel [data-selector]:not([data-dynamic])').forEach(input => {
+                const selector = input.getAttribute('data-selector');
+                const element = document.querySelector(selector);
+                if (element) {
+                    if (savedConfig[selector]) {
+                        input.value = savedConfig[selector].value;
+                    } else {
+                        if (input.getAttribute('data-type') === 'image') input.value = element.src;
+                        else if (input.getAttribute('data-type') === 'href') input.value = element.getAttribute('href');
+                        else if (input.getAttribute('data-type') === 'placeholder') input.value = element.placeholder;
+                        else if (input.getAttribute('data-type') === 'popup') {
+                            const raw = element.getAttribute('data-detail') || input.value;
+                            input.value = raw.includes('<') ? stripHTML(raw) : raw;
+                        }
+                        else if (input.getAttribute('data-type') === 'font-family') input.value = getComputedStyle(element).fontFamily.replace(/"/g, "'");
+                        else if (input.getAttribute('data-type') === 'font-size') input.value = getComputedStyle(element).fontSize;
+                        else if (input.getAttribute('data-type') === 'font-weight') input.value = getComputedStyle(element).fontWeight;
+                        else if (input.getAttribute('data-type') === 'font-style') input.value = getComputedStyle(element).fontStyle;
+                        else if (input.getAttribute('data-type') === 'text-transform') input.value = getComputedStyle(element).textTransform;
+                        else if (input.getAttribute('data-type') === 'text-decoration') input.value = getComputedStyle(element).textDecoration.split(' ')[0];
+                        else if (input.getAttribute('data-type') === 'letter-spacing') input.value = getComputedStyle(element).letterSpacing;
+                        else if (input.getAttribute('data-type') === 'line-height') {
+                            const lh = getComputedStyle(element).lineHeight;
+                            input.value = lh.includes('px') ? (parseFloat(lh) / parseFloat(getComputedStyle(element).fontSize)).toFixed(1) : lh;
+                        }
+                        else input.value = element.textContent.replace(/\s+/g, ' ').trim();
+                    }
+                }
+            });
+
+            // Populate dynamic section lists in admin
+            Object.keys(DYNAMIC_CONFIG).forEach(key => renderAdminList(key));
+        }
+
+        // Image Upload Helper Functions
+        function triggerFileUpload(btn) {
+            const wrapper = btn.closest('.image-input-wrapper');
+            const fileInput = wrapper.querySelector('.hidden-file-input');
+            if (fileInput) fileInput.click();
+        }
+
+        function handleImageUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('File is too large! Please choose an image under 2MB.');
+                    input.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const wrapper = input.closest('.image-input-wrapper');
+                    const textInput = wrapper.querySelector('.dash-input[data-type="image"]');
+                    if (textInput) {
+                        textInput.value = e.target.result;
+                        liveUpdate(textInput);
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderAdminList(key) {
+            const config = DYNAMIC_CONFIG[key];
+            const listContainer = document.getElementById(config.listId);
+            const grid = document.querySelector(config.container);
+            const items = Array.from(grid.children).filter(el => el.nodeType === 1 && !el.classList.contains('view-all-container'));
+
+            if (items.length === 0) {
+                listContainer.innerHTML = '<div class="empty-state">No items found. Add some!</div>';
+                return;
+            }
+
+            listContainer.innerHTML = '';
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'admin-card-dash with-delete';
+
+                let fieldsHtml = `<div class="field-row-header">
+					<h4 style="color: #8F5BCD;">${config.itemName} ${index + 1}</h4>
+					<button class="btn-remove-item" onclick="removeItem('${key}', ${index})">Delete</button>
+				</div>`;
+
+                config.fields.forEach(f => {
+                    let val = '';
+                    const target = f.selector === (key === 'updates' ? 'a' : (key === 'partner_events' ? '.se-event-card' : '')) ? item : item.querySelector(f.selector);
+
+                    if (target) {
+                        if (f.type === 'image') val = target.src;
+                        else if (f.type === 'href') val = target.getAttribute('href');
+                        else if (f.type === 'placeholder') val = target.getAttribute('placeholder');
+                        else if (f.type === 'class') {
+                            const m = target.className.match(/(yellow|green|blue)/);
+                            val = m ? m[0] : '';
+                        }
+                        else {
+                            // Try innerText first (visible text), then textContent
+                            val = (target.innerText || target.textContent || '').replace(/\s+/g, ' ').trim();
+                        }
+                    }
+
+                    fieldsHtml += `
+						<div class="field-group-dash">
+							<label>${f.label}</label>`;
+
+                    if (f.type === 'image') {
+                        fieldsHtml += `
+                            <div class="image-input-wrapper">
+                                <input type="text" class="dash-input" 
+                                    style="color: #000; background: #fff;"
+                                    data-dynamic="true"
+                                    data-selector="${config.container} > *:nth-child(${index + 1}) ${f.selector === 'a' || f.selector === '.se-event-card' ? '' : f.selector}"
+                                    data-type="${f.type}"
+                                    value="${(val || '').replace(/"/g, '&quot;')}"
+                                    oninput="liveUpdate(this)">
+                                <input type="file" class="hidden-file-input" style="display:none" accept="image/*" onchange="handleImageUpload(this)">
+                                <button class="btn-upload-image" onclick="triggerFileUpload(this)" title="Upload Image">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                </button>
+                            </div>`;
+                    } else {
+                        fieldsHtml += `
+                            <input type="${f.type}" class="dash-input" 
+                                style="color: #000; background: #fff;"
+                                data-dynamic="true"
+                                data-selector="${config.container} > *:nth-child(${index + 1}) ${f.selector === 'a' || f.selector === '.se-event-card' ? '' : f.selector}"
+                                data-type="${f.type}"
+                                value="${(val || '').replace(/"/g, '&quot;')}"
+                                oninput="liveUpdate(this)">`;
+                    }
+
+                    fieldsHtml += `</div>`;
+                });
+
+                card.innerHTML = fieldsHtml;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function removeItem(key, index) {
+            if (confirm('Delete this item from the website?')) {
+                const grid = document.querySelector(DYNAMIC_CONFIG[key].container);
+                const items = Array.from(grid.children).filter(el => el.nodeType === 1 && !el.classList.contains('view-all-container'));
+                if (items[index]) {
+                    items[index].remove();
+                    renderAdminList(key);
+                }
+            }
+        }
+
+        function showAddPopup(key) {
+            const config = DYNAMIC_CONFIG[key];
+            const popup = document.getElementById('admin-add-popup');
+            const fieldsContainer = document.getElementById('popup-fields');
+            document.getElementById('popup-title').innerText = `Add New ${config.itemName}`;
+
+            fieldsContainer.innerHTML = '';
+            config.fields.forEach(f => {
+                if (f.type === 'image') {
+                    fieldsContainer.innerHTML += `
+						<div class="field-group-dash">
+							<label>${f.label}</label>
+                            <div class="image-input-wrapper">
+							    <input type="text" class="dash-input popup-field" data-type="image" data-selector="${f.selector}" placeholder="Image URL or upload">
+                                <input type="file" class="hidden-file-input" style="display:none" accept="image/*" onchange="handleImageUpload(this)">
+                                <button class="btn-upload-image" onclick="triggerFileUpload(this)" title="Upload Image">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </button>
+                            </div>
+						</div>`;
+                } else {
+                    fieldsContainer.innerHTML += `
+						<div class="field-group-dash">
+							<label>${f.label}</label>
+							<input type="text" class="dash-input popup-field" data-selector="${f.selector}">
+						</div>`;
+                }
+            });
+
+            document.getElementById('btn-add-confirm').onclick = () => {
+                const data = {};
+                fieldsContainer.querySelectorAll('.popup-field').forEach(input => {
+                    data[input.getAttribute('data-selector')] = input.value;
+                });
+
+                const grid = document.querySelector(config.container);
+                const temp = document.createElement('div');
+                temp.innerHTML = config.template(data).trim();
+                const newEl = temp.firstChild;
+
+                // Insert before the "View All" button if it exists
+                const viewAll = grid.querySelector('.view-all-container');
+                if (viewAll) grid.insertBefore(newEl, viewAll);
+                else grid.appendChild(newEl);
+
+                closeAddPopup();
+                renderAdminList(key);
+            };
+
+            popup.style.display = 'flex';
+        }
+
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.tab-group').forEach(g => g.style.display = 'none');
+            document.getElementById('tab-' + tab).style.display = 'block';
+
+            // Auto-switch to first section of the new tab
+            const firstItem = document.querySelector(`#tab-${tab} .menu-item-dash`);
+            if (firstItem) firstItem.click();
+        }
+
+        function closeAddPopup() {
+            document.getElementById('admin-add-popup').style.display = 'none';
+        }
+
+        function applySavedConfig() {
+            const savedConfig = JSON.parse(localStorage.getItem('admin_website_config_v3') || '{}');
+
+            // Apply dynamic grids first to restore structure
+            Object.keys(DYNAMIC_CONFIG).forEach(key => {
+                if (savedConfig['dynamic_' + key]) {
+                    const grid = document.querySelector(DYNAMIC_CONFIG[key].container);
+                    if (grid) grid.innerHTML = savedConfig['dynamic_' + key];
+                }
+            });
+
+            // Apply static fields
+            for (const selector in savedConfig) {
+                if (selector.startsWith('dynamic_')) continue;
+                const elements = document.querySelectorAll(selector);
+                const data = savedConfig[selector];
+                elements.forEach(element => {
+                    if (data.type === 'image') {
+                        element.src = data.value;
+                        if (element.srcset) element.srcset = '';
+                    } else if (data.type === 'href') {
+                        element.href = data.value;
+                    } else if (data.type === 'popup') {
+                        element.setAttribute('data-detail', data.value);
+                        if (data.value && data.value.trim()) {
+                            element.setAttribute('onclick', `openDetailPopup(this.getAttribute('data-detail'))`);
+                            element.style.cursor = 'pointer';
+                            if (element.tagName === 'A') {
+                                element.addEventListener('click', (e) => {
+                                    e.preventDefault();
+                                });
+                            }
+                        }
+                    } else if (data.type === 'font-family') {
+                        element.style.fontFamily = data.value;
+                    } else if (data.type === 'font-size') {
+                        element.style.fontSize = data.value;
+                    } else if (data.type === 'font-weight') {
+                        element.style.fontWeight = data.value;
+                    } else if (data.type === 'font-style') {
+                        element.style.fontStyle = data.value;
+                    } else if (data.type === 'text-transform') {
+                        element.style.textTransform = data.value;
+                    } else if (data.type === 'text-decoration') {
+                        element.style.textDecoration = data.value;
+                    } else if (data.type === 'letter-spacing') {
+                        element.style.letterSpacing = data.value;
+                    } else if (data.type === 'line-height') {
+                        element.style.lineHeight = data.value;
+                    } else if (data.type === 'color') {
+                        element.style.color = data.value;
+                    } else {
+                        element.innerHTML = data.value;
+                    }
+                });
+            }
+
+            // Apply deleted sections
+            if (savedConfig.deleted_sections) {
+                savedConfig.deleted_sections.forEach(sid => {
+                    const adminSec = document.getElementById('section-' + sid);
+                    if (adminSec) adminSec.style.display = 'none';
+
+                    const sidebarItem = document.querySelector(`.menu-item-dash[onclick*="switchSection('${sid}'"]`);
+                    if (sidebarItem) sidebarItem.style.display = 'none';
+
+                    // Find website section to hide
+                    if (adminSec) {
+                        const firstInput = adminSec.querySelector('[data-selector]');
+                        if (firstInput) {
+                            const websiteEl = document.querySelector(firstInput.getAttribute('data-selector'));
+                            if (websiteEl) {
+                                const websiteSec = websiteEl.closest('.elementor-section');
+                                if (websiteSec) websiteSec.style.display = 'none';
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Generic Detail Popup Logic
+        function stripHTML(html) {
+            if (!html) return '';
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            // Basic tag stripping but keep some structure if needed
+            return doc.body.textContent || doc.body.innerText || "";
+        }
+
+        function openDetailPopup(content) {
+            const popup = document.getElementById('item-detail-popup');
+            const body = document.getElementById('detail-popup-body');
+
+            // Auto-format plain text to nice HTML if it doesn't look like HTML
+            const formatContent = (text) => {
+                if (!text) return '';
+                if (text.includes('<') && text.includes('>')) return text; // Already HTML
+
+                const lines = text.split('\n').map(l => l.trim()).filter(l => l !== '');
+                if (lines.length > 0) {
+                    let html = `<h2 style="color: #6754E9; margin-bottom: 20px; font-size: 28px; font-family: 'Outfit', sans-serif;">${lines[0]}</h2>`;
+                    if (lines.length > 1) {
+                        html += `<div style="line-height: 1.8; color: #eee; font-size: 17px;">${lines.slice(1).join('<br><br>')}</div>`;
+                    }
+                    return html;
+                }
+                return text;
+            };
+
+            body.innerHTML = formatContent(content);
+            popup.style.display = 'flex';
+        }
+
+        function closeDetailPopup() {
+            document.getElementById('item-detail-popup').style.display = 'none';
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && sessionStorage.getItem('admin_auth') === 'true') {
+                isAuthenticated = false;
+                sessionStorage.removeItem('admin_auth');
+                closeAdminPanel();
+                document.getElementById('admin-auth-overlay').style.display = 'flex';
+                document.getElementById('admin-pass').value = '';
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', applySavedConfig);
+        document.getElementById('admin-pass').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') verifyAdmin();
+        });
+    </script>
+    <!-- Admin Interface Injection End -->

@@ -1,0 +1,1291 @@
+
+                <div class="dashboard-content-area">
+                    <!-- Hero Section -->
+                    <div id="section-hero" class="admin-domain-section active">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Hero & Welcome</h2>
+                                <p style="color: #666; font-size: 0.95em;">Change the main first impression of your
+                                    website.
+                                </p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Main Headline</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-49592d4 h1"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Intro Subtext</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-c4ebcb6 p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Primary Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-9d6a14e .elementor-button-text"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Primary Button Link</label>
+                                <input type="text" class="dash-input" data-type="href"
+                                    data-selector=".elementor-element-9d6a14e a" oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Banner Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-a794434 img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission Section -->
+                    <div id="section-mission" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Our Mission</h2>
+                                <p>Manage the educational mission and app previews.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Mission Title</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-fb99bcc h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Mission Body Text</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-df58d65 p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Mission Quote</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-0456f46 h3"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>App Store Link</label>
+                                <input type="text" class="dash-input" data-type="href"
+                                    data-selector=".elementor-element-b0956a5 a" oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Google Play Link</label>
+                                <input type="text" class="dash-input" data-type="href"
+                                    data-selector=".elementor-element-41fdaef a" oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Mission Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-ea0ef33 img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What Is Sharp Economy Section -->
+                    <div id="section-what_is" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>What is Sharp Economy</h2>
+                                <p>Edit the introductory details about Sharp Economy.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading 1 (WHAT IS)</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='f1fa337'] h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Heading 2 (Sharp Economy)</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='fa9088f'] h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Description</label>
+                                <textarea class="dash-textarea"
+                                    data-selector="[data-id='029c315'] .elementor-widget-container"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Section Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector="[data-id='fa9088f'] img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillars Section -->
+                    <div id="section-pillars" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>The Pillars</h2>
+                                <p>Edit the foundational pillars text.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Section Heading</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='57b69e4e'] h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Description</label>
+                                <textarea class="dash-textarea" data-selector="[data-id='5c91bd2b'] p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Pillars Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector="[data-id='57b69e4e'] img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Section -->
+                    <div id="section-platform" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Sharp Platform</h2>
+                                <p>Edit the main Platform description and image.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-349e08f h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Detailed Description</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-2f27539 p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Platform Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-349e08f img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Protocol Section -->
+                    <div id="section-protocol" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Sharp Protocol</h2>
+                                <p>Edit the Protocol section headings and images.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-6b47d29 h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Description</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-16968aa p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Protocol Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-0b91eaa img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Token Section -->
+                    <div id="section-token" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Sharp Token</h2>
+                                <p>Edit the Sharp Token information and graphics.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Section Title</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-7945955 h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Utility Text (Paragraph 1)</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-8812330 p:first-child"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Utility Text (Paragraph 2)</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-8812330 p:last-child"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Token Graphic (Image URL)</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-f4fc3c6 img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rewards Section -->
+                    <div id="section-rewards" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Sharp Rewards</h2>
+                                <p>Update the Sharp Rewards section text.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-306c4bcb h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Description</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-7e7e90d3 p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Rewards Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-306c4bcb img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foundation Section -->
+                    <div id="section-foundation" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Innovation Foundation</h2>
+                                <p>Update the Foundation section text and image.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-413cb8c7 h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Description</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-312a8705 p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Foundation Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-413cb8c7 img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest Updates Section -->
+                    <div id="section-updates" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Latest Updates</h2>
+                                <p>Manage the news and announcement cards shown on the home page.</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <button class="btn-add-item" onclick="showAddPopup('updates')">+ Add Update</button>
+                                <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path
+                                            d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                        </path>
+                                    </svg>
+                                    Delete Tab
+                                </button>
+                            </div>
+                        </div>
+                        <div id="admin-updates-list" class="dynamic-items-list">
+                            <!-- Dynamic Cards Rendered Here -->
+                        </div>
+                    </div>
+
+                    <!-- Partner Events Section -->
+                    <div id="section-partner_events" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Partner Events</h2>
+                                <p>Manage the partner event tabs shown below.</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <button class="btn-add-item" onclick="showAddPopup('partner_events')">+ Add
+                                    Event</button>
+                                <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path
+                                            d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                        </path>
+                                    </svg>
+                                    Delete Tab
+                                </button>
+                            </div>
+                        </div>
+                        <div id="admin-partner_events-list" class="dynamic-items-list">
+                            <!-- Dynamic Cards Rendered Here -->
+                        </div>
+                    </div>
+
+                    <!-- Come Meet Us Section -->
+                    <div id="section-meet_us" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Come Meet Us</h2>
+                                <p>Manage the upcoming events and meetups grid.</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <button class="btn-add-item" onclick="showAddPopup('meet_us')">+ Add Meetup</button>
+                                <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path
+                                            d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                        </path>
+                                    </svg>
+                                    Delete Tab
+                                </button>
+                            </div>
+                        </div>
+                        <div id="admin-meet_us-list" class="dynamic-items-list">
+                            <!-- Dynamic Cards Rendered Here -->
+                        </div>
+                    </div>
+
+                    <!-- Ecosystem Partners Section -->
+                    <div id="section-ecosystem" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Ecosystem Partners</h2>
+                                <p>Update the headings and images for the partners section.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='91afa90'] h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Subtext</label>
+                                <textarea class="dash-textarea" data-selector="[data-id='233e045'] p"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Partners Image URL</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector="[data-id='91afa90'] img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Partners Page Content Section -->
+                    <div id="section-partners_page" class="admin-domain-section">
+                        <h3>Partners Page Content</h3>
+                        <p class="admin-section-tip">These fields update the text on the second page (Partners page).
+                        </p>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Hero Heading (404/Main)</label>
+                                <input type="text" class="dash-input" data-selector=".elementor-element-6fcae94 h2"
+                                    placeholder="Oops! It seems like you got lost..." oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Hero Description</label>
+                                <textarea class="dash-textarea" data-selector=".elementor-element-5aa0b0b p"
+                                    placeholder="Sorry! We can't find the content..."
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Footer Heading (Partner With Us)</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='2cbd4ff'] h2"
+                                    placeholder="Partner with us" oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Footer Description</label>
+                                <textarea class="dash-textarea"
+                                    data-selector="[data-id='7a6b4ef'] .elementor-widget-container p"
+                                    placeholder="Do you have a community..." oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Quick Contact Title</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='1d446db'] h4"
+                                    placeholder="Quick Contact" oninput="liveUpdate(this)">
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Partners Section -->
+                    <div id="section-partners" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>We are Listed On</h2>
+                                <p>Update the logos and links for where the token is listed.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='be4b0a1'] h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Subtext</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='d6f2a29'] p"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                        </div>
+                        <div class="admin-card-dash">
+                            <div class="field-group-dash">
+                                <label>CoinGecko Logo</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-1c09ffa img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Bitmart Logo</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-56202e0 img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Coinstore Logo</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-35af37d img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>CoinMarketCap Logo</label>
+                                <div class="image-input-wrapper">
+                                    <input type="text" class="dash-input" data-type="image"
+                                        data-selector=".elementor-element-3bf50a8 img" oninput="liveUpdate(this)">
+                                    <input type="file" class="hidden-file-input" style="display:none" accept="image/*"
+                                        onchange="handleImageUpload(this)">
+                                    <button class="btn-upload-image" onclick="triggerFileUpload(this)"
+                                        title="Upload Image">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Partner With Us Section -->
+                    <div id="section-partner_with_us" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Partner With Us</h2>
+                                <p>Manage the final call to action and contact form.</p>
+                            </div>
+                            <button class="btn-delete-tab" onclick="deleteCurrentSection()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path
+                                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                                Delete Tab
+                            </button>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h3 style="color: #ccc; margin-bottom: 15px; font-size: 16px;">Content Area</h3>
+                            <div class="field-group-dash">
+                                <label>Heading</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='2cbd4ff'] h2"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Description</label>
+                                <textarea class="dash-textarea"
+                                    data-selector="[data-id='7a6b4ef'] .elementor-widget-container"
+                                    oninput="liveUpdate(this)"></textarea>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector="[data-id='a40fbde'] .elementor-button-text"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Button Link</label>
+                                <input type="text" class="dash-input" data-type="href"
+                                    data-selector="[data-id='a40fbde'] a" oninput="liveUpdate(this)">
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h3 style="color: #ccc; margin-bottom: 15px; font-size: 16px;">Contact Form</h3>
+                            <div class="field-group-dash">
+                                <label>Form Title (Quick Contact)</label>
+                                <input type="text" class="dash-input" data-selector="[data-id='1d446db'] h4"
+                                    oninput="liveUpdate(this)">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Submit Button Text</label>
+                                <input type="text" class="dash-input" data-selector="#wpforms-submit-989145"
+                                    oninput="liveUpdate(this)">
+                            </div>
+
+                            <h4
+                                style="margin-top: 20px; color: #aaa; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
+                                Form Fields</h4>
+                            <div id="admin-contact_form-list" class="admin-items-list-dash">
+                                <!-- Dynamic Fields List -->
+                            </div>
+                            <button class="btn-add-item-dash" onclick="showAddPopup('contact_form')">+ Add Item</button>
+                        </div>
+                    </div>
+
+                    <!-- Typography Section -->
+                    <div id="section-typography" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <h2>Typography & Styling</h2>
+                            <p>Customize the look and feel of the entire website.</p>
+                        </div>
+                        <div class="admin-card-dash">
+                            <h3
+                                style="color: #ccc; margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
+                                Default Typesets</h3>
+                            <div class="typeset-grid">
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Outfit', weight: '400', style: 'normal'})"
+                                    style="font-family: 'Outfit';">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Outfit Reg</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Outfit', weight: '700', style: 'normal'})"
+                                    style="font-family: 'Outfit'; font-weight: 700;">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Outfit Bold</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Inter', weight: '400', style: 'normal'})"
+                                    style="font-family: 'Inter';">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Inter Reg</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Inter', weight: '700', style: 'normal'})"
+                                    style="font-family: 'Inter'; font-weight: 700;">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Inter Bold</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Playfair Display', weight: '400', style: 'normal'})"
+                                    style="font-family: 'Playfair Display';">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Playfair Reg</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Playfair Display', weight: '700', style: 'italic'})"
+                                    style="font-family: 'Playfair Display'; font-weight: 700; font-style: italic;">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Playfair B/I</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Poppins', weight: '400', style: 'normal'})"
+                                    style="font-family: 'Poppins';">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Poppins Reg</div>
+                                </div>
+                                <div class="typeset-card"
+                                    onclick="applyTypeset(this, {family: 'Poppins', weight: '600', style: 'normal'})"
+                                    style="font-family: 'Poppins'; font-weight: 600;">
+                                    <div class="typeset-preview">Aa</div>
+                                    <div class="typeset-label">Poppins Semi</div>
+                                </div>
+                            </div>
+                            <h3 style="color: #ccc; margin-bottom: 15px; font-size: 16px;">Global Text Settings</h3>
+                            <div class="field-group-dash">
+                                <label>Website Font Family</label>
+                                <select class="dash-input"
+                                    data-selector="body, p, h1, h2, h3, h4, h5, h6, a, span, li, label, div, input, textarea, button"
+                                    data-type="font-family" onchange="liveUpdate(this)">
+                                    <option value="'Outfit', sans-serif">Outfit (Modern - Recommended)</option>
+                                    <option value="'Inter', sans-serif">Inter (Clean)</option>
+                                    <option value="'Roboto', sans-serif">Roboto (Standard)</option>
+                                    <option value="'Playfair Display', serif">Playfair Display (Elegant Serif)</option>
+                                    <option value="'Poppins', sans-serif">Poppins (Playful)</option>
+                                    <option value="system-ui">System Default</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Base Font Size</label>
+                                <select class="dash-input" data-selector="html" data-type="font-size"
+                                    onchange="liveUpdate(this)">
+                                    <option value="14px">Small (14px)</option>
+                                    <option value="16px" selected>Normal (16px)</option>
+                                    <option value="18px">Large (18px)</option>
+                                    <option value="20px">Extra Large (20px)</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Font Weight</label>
+                                <select class="dash-input" data-selector="body, p, h1, h2, h3, h4, h5, h6, a"
+                                    data-type="font-weight" onchange="liveUpdate(this)">
+                                    <option value="300">Light (300)</option>
+                                    <option value="400" selected>Regular (400)</option>
+                                    <option value="500">Medium (500)</option>
+                                    <option value="600">Semi-Bold (600)</option>
+                                    <option value="700">Bold (700)</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Font Style</label>
+                                <select class="dash-input" data-selector="body, p, h1, h2, h3, h4, h5, h6, a"
+                                    data-type="font-style" onchange="liveUpdate(this)">
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="italic">Italic</option>
+                                    <option value="oblique">Oblique</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Text Transform</label>
+                                <select class="dash-input" data-selector="body, p, h1, h2, h3, h4, h5, h6, a"
+                                    data-type="text-transform" onchange="liveUpdate(this)">
+                                    <option value="none" selected>None</option>
+                                    <option value="uppercase">UPPERCASE</option>
+                                    <option value="lowercase">lowercase</option>
+                                    <option value="capitalize">Capitalize</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Text Decoration</label>
+                                <select class="dash-input" data-selector="body, p, h1, h2, h3, h4, h5, h6, a"
+                                    data-type="text-decoration" onchange="liveUpdate(this)">
+                                    <option value="none" selected>None</option>
+                                    <option value="underline">Underline</option>
+                                    <option value="line-through">Strikethrough</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Letter Spacing</label>
+                                <select class="dash-input" data-selector="body, p, h1, h2, h3, h4, h5, h6, a"
+                                    data-type="letter-spacing" onchange="liveUpdate(this)">
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="0.5px">Tight (0.5px)</option>
+                                    <option value="1px">Loose (1px)</option>
+                                    <option value="2px">Wide (2px)</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Line Height</label>
+                                <select class="dash-input" data-selector="body, p, h1, h2, h3, h4, h5, h6, a"
+                                    data-type="line-height" onchange="liveUpdate(this)">
+                                    <option value="normal">Default</option>
+                                    <option value="1.2">Compact (1.2)</option>
+                                    <option value="1.5" selected>Normal (1.5)</option>
+                                    <option value="1.8">Spacious (1.8)</option>
+                                    <option value="2">Double (2.0)</option>
+                                </select>
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Global Text Color</label>
+                                <input type="color" class="dash-input" data-selector="body" data-type="color"
+                                    oninput="liveUpdate(this)" style="height: 45px; padding: 5px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Global Details & Popups Section -->
+                    <div id="section-global_links" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <div>
+                                <h2>Global Details & Popups</h2>
+                                <p>Manage "Learn More" and "View All" content and modals across the site.</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Sharp Platform</h4>
+                            <div class="field-group-dash">
+                                <label>Learn More Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-fa79c19 .elementor-button-text"
+                                    oninput="liveUpdate(this)" placeholder="e.g., Learn more">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "Learn More". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup"
+                                    data-selector=".elementor-element-fa79c19 a" oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">A Web3PaaS for Communities
+Sharp Economy's Sharp Platform is a scalable, secure, and innovative Web 3.0 solution for member-contribution-based businesses and communities aiming to introduce digital assets and digital economies to existing users or create new, engaging digital experiences. Businesses need a platform that bridges both Web 2.0 and Web 3.0 technologies. The Sharp Platform delivers a full suite of emerging technologies including blockchain, Web 3.0, Intelligent Cloud, Mobile, and Voice-enabled solutions.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Sharp Protocol</h4>
+                            <div class="field-group-dash">
+                                <label>Learn More Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-6756123 .elementor-button-text"
+                                    oninput="liveUpdate(this)" placeholder="e.g., Learn more">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "Learn More". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup"
+                                    data-selector=".elementor-element-6756123 a" oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">Building a Robust Blockchain Ecosystem
+The Sharp Protocol is designed to empower developers and users within the Sharp Economy ecosystem. With a focus on scalability, security, and seamless user experiences, Sharp Protocol will serve as the backbone of our platform, enabling efficient transactions and robust decentralized applications.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Sharp Rewards</h4>
+                            <div class="field-group-dash">
+                                <label>Learn More Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-b3c18f4 .elementor-button-text"
+                                    oninput="liveUpdate(this)" placeholder="e.g., Learn more">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "Learn More". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup"
+                                    data-selector=".elementor-element-b3c18f4 a" oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">The Sharp Rewards app just got better!
+We are excited to share some of the latest updates to the Sharp Rewards app. A new Quiz Feature is now live, allowing you to learn and earn even more tokens. Sharp Economy focuses on blockchain-based rewards that empower our community. Update your Sharp Rewards app today and start earning!</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Innovation Foundation</h4>
+                            <div class="field-group-dash">
+                                <label>Learn More Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-5d829d6 .elementor-button-text"
+                                    oninput="liveUpdate(this)" placeholder="e.g., Learn more">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "Learn More". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup"
+                                    data-selector=".elementor-element-5d829d6 a" oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">Visionary force behind Sharp Economy
+Sharp Innovation is on a mission to revolutionize how communities operate by empowering them with gamified platforms focused on engagement, growth, and sustainability. We are dedicated to supporting purpose-driven communities that thrive through collaboration and innovation.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Sharp Token</h4>
+                            <div class="field-group-dash">
+                                <label>Learn More Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-15c42af .elementor-button-text"
+                                    oninput="liveUpdate(this)" placeholder="e.g., Learn more">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "Learn More". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup"
+                                    data-selector=".elementor-element-15c42af a" oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">The Utility Token Powering Sharp Economy
+Sharp Token is the native utility token of the Sharp Economy ecosystem. It is designed to incentivize community engagement, reward contributions, and enable seamless transactions within our gamified platforms. By participating in various activities—from sharing expertise to promoting content—users can earn Sharp Tokens and unlock exclusive digital collectibles and premium features.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Latest Updates</h4>
+                            <div class="field-group-dash">
+                                <label>View All Button Text</label>
+                                <input type="text" class="dash-input" data-selector=".view-all-btn"
+                                    oninput="liveUpdate(this)" placeholder="e.g., VIEW ALL">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "View All". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup" data-selector=".view-all-btn"
+                                    oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">Stay Updated with Sharp Economy
+Get the latest news, announcements, and insights directly from the heart of the Sharp Economy ecosystem. From new exchange listings to strategic partnerships and product updates, this is your primary source for everything SHARP. Stay tuned as we continue to build and innovate for our global community.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-dash">
+                            <h4 style="color: #6754E9; margin-bottom: 15px;">Ecosystem Partners</h4>
+                            <div class="field-group-dash">
+                                <label>View All Button Text</label>
+                                <input type="text" class="dash-input"
+                                    data-selector=".elementor-element-6b85c13 .elementor-button-text"
+                                    oninput="liveUpdate(this)" placeholder="e.g., View All">
+                            </div>
+                            <div class="field-group-dash">
+                                <label>Popup Details</label>
+                                <p style="color: #888; font-size: 0.85em; margin: 5px 0 10px; line-height: 1.4;">Enter
+                                    the information shown when someone clicks "View All". Just use plain text.</p>
+                                <textarea class="dash-input" data-type="popup"
+                                    data-selector=".elementor-element-6b85c13 a" oninput="liveUpdate(this)"
+                                    style="height: 300px; font-family: inherit; font-size: 0.95em; padding: 15px;"
+                                    placeholder="Type your content here...">Our Collaborative Ecosystem
+Sharp Economy is built on the foundation of strong partnerships and a shared vision for the future of Web 3.0. Our ecosystem partners include industry-leading exchanges, blockchain infrastructure providers, and community-driven platforms that help us deliver value to our users. Together, we are creating a more inclusive and rewarding digital economy for everyone.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div id="section-security" class="admin-domain-section">
+                        <div class="section-header-dash">
+                            <h2>Security & Account</h2>
+                            <p>Manage your admin authentication settings.</p>
+                        </div>
+                        <div class="admin-card-dash">
+                            <h3 style="color: #ccc; margin-bottom: 15px; font-size: 16px;">Password Management</h3>
+                            <p style="color: #888; font-size: 14px; margin-bottom: 20px;">
+                                To update your administrative password, click the button below. This will redirect you
+                                to a secure page.
+                            </p>
+                            <a href="/change-password.html" class="btn-push"
+                                style="display: inline-block; text-decoration: none; text-align: center; width: auto; padding: 12px 25px;">
+                                🔐 Change Admin Password
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-footer">
+                        <button class="btn-revert" onclick="resetToDefault()">Revert Defaults</button>
+                        <button class="btn-push" onclick="saveChanges()">🚀 Push Changes Live</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Item Popup -->
+        <div id="admin-add-popup">
+            <div class="popup-content-dash">
+                <h3 id="popup-title" style="margin-bottom: 20px; color: white;">Add New Item</h3>
+                <div id="popup-fields">
+                    <!-- Dynamic Fields -->
+                </div>
+                <div class="popup-footer-dash">
+                    <button class="btn-cancel-add" onclick="closeAddPopup()">Cancel</button>
+                    <button class="btn-confirm-add" id="btn-add-confirm">Add Item 🎉</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Popup Modal -->
+        <div id="item-detail-popup"
+            style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:999999; align-items:center; justify-content:center; backdrop-filter:blur(10px);">
+            <div
+                style="background:#1a1a1a; border:1px solid #333; border-radius:24px; padding:40px; max-width:800px; width:90%; max-height:85vh; overflow-y:auto; position:relative; color:#fff; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); font-family:'Kanit',sans-serif;">
+                <span onclick="closeDetailPopup()"
+                    style="position:absolute; top:20px; right:25px; font-size:35px; cursor:pointer; color:#666;">×</span>
+                <div id="detail-popup-body" style="line-height:1.6; font-size: 16px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isAuthenticated = sessionStorage.getItem('admin_auth') === 'true';
+
+        const DYNAMIC_CONFIG = {
+            updates: {
+                container: '.updates-grid',
+                listId: 'admin-updates-list',
+                itemName: 'Update Card',
+                fields: [
+                    { label: 'Title', selector: '.update-title', type: 'text' },
+                    { label: 'Date', selector: '.update-date', type: 'text' },
+                    { label: 'Image URL', selector: '.update-img', type: 'image' },
+                    { label: 'Link SLUG', selector: 'a', type: 'href', attribute: 'href' }
+                ],
+                template: (data) => `
+					<a href="${data['a'] || '#'}" class="update-card" data-animate>
+						<div class="update-img-wrap">
+							<img src="${data['.update-img']}" class="update-img" alt="${data['.update-title']}" loading="lazy">
+						</div>
+						<div class="update-content">
+							<span class="update-date">${data['.update-date']}</span>
+							<h3 class="update-title">${data['.update-title']}</h3>
+						</div>
+					</a>`
+            },
+            partner_events: {
+                container: '.se-events-grid',
+                listId: 'admin-partner_events-list',
+                itemName: 'Event Card',
+                fields: [
+                    { label: 'Label', selector: '.se-card-label', type: 'text' },
+                    { label: 'Description', selector: '.se-card-text', type: 'text' },
+                    { label: 'Image URL', selector: '.se-card-img', type: 'image' },
+                    { label: 'Theme (yellow, green, blue)', selector: '.se-event-card', type: 'class', attribute: 'class' },
+                    { label: 'Detail Description (Popup)', selector: '.detail-content', type: 'text' }
+                ],
+                template: (data) => {
+                    const theme = data['.se-event-card'] || 'yellow';
+                    const detail = data['.detail-content'] || '';
+                    return `
+						<div class="se-event-card ${theme}">
+							<div class="se-card-bg ${theme}"></div>
+							<div class="se-card-inner">
+								<div class="se-card-icon"><i class="eicon-calendar"></i></div>
+								<div class="se-card-label">${data['.se-card-label']}</div>
+								<img class="se-card-img" src="${data['.se-card-img']}" alt="${data['.se-card-label']}">
+								<p class="se-card-text">${data['.se-card-text']}</p>
+                                ${detail ? `<div class="detail-btn-more" onclick="openDetailPopup(\`${detail}\`)">Learn More</div>` : ''}
+                                <div class="detail-content" style="display:none;">${detail}</div>
+							</div>
+						</div>`;
+                }
+            },
+            meet_us: {
+                container: '.meet-us-grid',
+                listId: 'admin-meet_us-list',
+                itemName: 'Meetup Card',
+                fields: [
+                    { label: 'Title', selector: '.meet-card-title', type: 'text' },
+                    { label: 'Tag (Location)', selector: '.meet-card-tag', type: 'text' },
+                    { label: 'Info (Date/Loc)', selector: '.meet-card-info', type: 'text' },
+                    { label: 'Description', selector: '.meet-card-desc', type: 'text' },
+                    { label: 'Image URL', selector: '.meet-card-img', type: 'image' },
+                    { label: 'Link', selector: '.meet-card-link', type: 'href', attribute: 'href' }
+                ],
+                template: (data) => `
+					<div class="meet-card">
+						<div class="meet-card-img-wrap">
+							<div class="meet-card-tag">${data['.meet-card-tag']}</div>
+							<img class="meet-card-img" src="${data['.meet-card-img']}" alt="${data['.meet-card-title']}">
+							<div class="meet-card-overlay"></div>
+						</div>
+						<div class="meet-card-content">
+							<div>
+								<h3 class="meet-card-title">${data['.meet-card-title']}</h3>
+								<div class="meet-card-info">
+									<i class="eicon-calendar"></i> ${data['.meet-card-info']}
+								</div>
+                                <p class="meet-card-desc">${data['.meet-card-desc'] || ''}</p>
+							</div>
+							<a href="${data['.meet-card-link'] || '#'}" class="meet-btn register meet-card-link">REGISTER →</a>
+						</div>
+					</div>`
+            },
+            contact_form: {
+                container: '.se-form-fields',
+                listId: 'admin-contact_form-list',
+                itemName: 'Form Field',
+                fields: [
+                    { label: 'Label', selector: '.wpforms-field-label', type: 'text' },
+                    { label: 'Placeholder', selector: 'input', type: 'placeholder' }
+                ],
+                template: (data) => {
+                    const id = Math.floor(Math.random() * 100000);
+                    return `
+                                    <div id="wpforms-989145-field_${id}-container" class="wpforms-field wpforms-field-text" data-field-id="${id}">
+                                        <label class="wpforms-field-label" for="wpforms-989145-field_${id}">${data['.wpforms-field-label']} <span class="wpforms-required-label" aria-hidden="true">*</span></label>
+                                        <input type="text" id="wpforms-989145-field_${id}" class="wpforms-field-medium wpforms-field-required" name="wpforms[fields][${id}]" placeholder="${data['input'] || ''}" required>
+                                    </div>`;
+                }
+            }
+        };
+
