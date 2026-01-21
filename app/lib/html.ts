@@ -17,11 +17,11 @@ const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const decodeEntities = (value: string | null | undefined) =>
   value
     ? value
-        .replace(/&amp;/gi, '&')
-        .replace(/&lt;/gi, '<')
-        .replace(/&gt;/gi, '>')
-        .replace(/&quot;/gi, '"')
-        .replace(/&#39;/gi, "'")
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
     : null;
 
 async function fileExists(fullPath: string) {
@@ -176,7 +176,9 @@ export const loadHtmlDocument = cache(async (slug: string[] = []) => {
     const fullPath = path.normalize(path.join(PUBLIC_DIR, relativePath));
 
     if (!fullPath.startsWith(PUBLIC_DIR)) continue;
-    if (!(await fileExists(fullPath))) continue;
+    if (!(await fileExists(fullPath))) {
+      continue;
+    }
 
     const html = await fs.readFile(fullPath, 'utf8');
     const head = extractSection(html, 'head') ?? '';

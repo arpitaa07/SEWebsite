@@ -25,7 +25,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const isAdmin = cookieStore.get('admin')?.value === '1';
     if (!isAdmin) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 });
 
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
 
 export async function DELETE() {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const isAdmin = cookieStore.get('admin')?.value === '1';
     if (!isAdmin) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 });
 

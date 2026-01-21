@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sharpeconomy.org/sitemap_index.xml

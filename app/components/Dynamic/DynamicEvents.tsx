@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { client } from '../../../sanity/lib/client';
 import { urlFor } from '../../../sanity/lib/image';
+import Image from 'next/image';
 import HtmlBlock from '../HtmlBlock';
 
 type DynamicEventsProps = {
@@ -65,17 +66,19 @@ export default function DynamicEvents({ initialHtml }: DynamicEventsProps) {
           Upcoming Events
         </h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 meet-us-grid">
           {events.map((event: any, idx: number) => (
             <div
               key={idx}
-              className="bg-[#16213e] p-6 rounded-xl border border-[#0f3460] hover:border-[#e94560] transition-colors"
+              className="bg-[#16213e] p-6 rounded-xl border border-[#0f3460] hover:border-[#e94560] transition-colors meet-card"
             >
               {event.imageUrl && (
-                <img
+                <Image
                   src={urlFor(event.imageUrl).width(400).height(250).url()}
-                  alt={event.title}
-                  className="w-full h-48 object-cover rounded-lg mb-4"
+                  alt={event.title || 'Event Image'}
+                  width={400}
+                  height={250}
+                  className="w-full h-48 object-cover rounded-lg mb-4 meet-card-img"
                 />
               )}
               <div className="flex justify-between items-start mb-2">
@@ -83,24 +86,24 @@ export default function DynamicEvents({ initialHtml }: DynamicEventsProps) {
                   {event.type === 'partner' ? 'Partner Event' : 'Meetup'}
                 </span>
                 {event.date && (
-                  <span className="text-sm text-gray-400">
+                  <span className="text-sm text-gray-400 meet-card-info">
                     {new Date(event.date).toLocaleDateString()}
                   </span>
                 )}
               </div>
 
-              <h3 className="text-xl font-bold mb-2 text-white">
+              <h3 className="text-xl font-bold mb-2 text-white meet-card-title">
                 {event.title}
               </h3>
-              
+
               {event.location && (
-                 <p className="text-sm text-gray-400 mb-4 flex items-center gap-1">
-                   📍 {event.location}
-                 </p>
+                <p className="text-sm text-gray-400 mb-4 flex items-center gap-1 meet-card-tag">
+                  📍 {event.location}
+                </p>
               )}
 
               {event.description && (
-                <p className="text-gray-300 mb-6 line-clamp-3">
+                <p className="text-gray-300 mb-6 line-clamp-3 meet-card-desc">
                   {event.description}
                 </p>
               )}
@@ -110,7 +113,7 @@ export default function DynamicEvents({ initialHtml }: DynamicEventsProps) {
                   href={event.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block w-full text-center py-2 px-4 bg-[#e94560] hover:bg-[#c33c50] text-white rounded-lg font-medium transition-colors"
+                  className="inline-block w-full text-center py-2 px-4 bg-[#e94560] hover:bg-[#c33c50] text-white rounded-lg font-medium transition-colors meet-card-link"
                 >
                   Register Now
                 </a>

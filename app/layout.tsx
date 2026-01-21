@@ -1,7 +1,20 @@
-import type { Metadata } from 'next';
+import { Inter, Outfit } from "next/font/google";
 import './globals.css';
 
-export const metadata: Metadata = {
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+  variable: '--font-outfit',
+});
+
+export const metadata = {
   title: 'Sharp Economy',
   description: 'Mirrored Sharp Economy site served through Next.js',
   metadataBase: new URL('https://sharpeconomy.org'),
@@ -13,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

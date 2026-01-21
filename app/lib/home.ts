@@ -7,6 +7,7 @@ const SECTION_IDS = {
   infoGrid: '878be37',
   iconGrid: 'd98122a',
   mediaStrip: 'ceede3b',
+  featuredOn: '36b2a41',
 };
 
 const buildSectionRegex = (id: string) =>
@@ -53,6 +54,7 @@ export const loadHomeSlices = cache(async () => {
       infoGrid: extractMatch(body, buildSectionRegex(SECTION_IDS.infoGrid)),
       iconGrid: extractMatch(body, buildSectionRegex(SECTION_IDS.iconGrid)),
       mediaStrip: extractMatch(body, buildSectionRegex(SECTION_IDS.mediaStrip)),
+      featuredOn: extractMatch(body, buildSectionRegex(SECTION_IDS.featuredOn)),
     },
   };
 });

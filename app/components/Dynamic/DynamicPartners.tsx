@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { client } from '../../../sanity/lib/client';
 import { urlFor } from '../../../sanity/lib/image';
+import Image from 'next/image';
 import HtmlBlock from '../HtmlBlock';
 
 type DynamicPartnersProps = {
@@ -64,9 +65,11 @@ export default function DynamicPartners({ initialHtml }: DynamicPartnersProps) {
               className="group flex flex-col items-center justify-center p-6 bg-[#111] rounded-xl border border-transparent hover:border-gray-800 transition-all duration-300 grayscale hover:grayscale-0"
             >
               {partner.logoUrl && (
-                <img
+                <Image
                   src={urlFor(partner.logoUrl).width(200).url()}
-                  alt={partner.name}
+                  alt={partner.name || 'Partner Logo'}
+                  width={200}
+                  height={50} // Approximate height for a logo bar
                   className="h-12 w-auto object-contain mb-4 transition-transform group-hover:scale-110"
                 />
               )}
